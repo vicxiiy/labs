@@ -23,6 +23,87 @@
 
 ## Задание 1. Протокол итерации
 
+Создали `task_1.py` и исследовали следующий код:
+
+```
+values = [10, 20, 30]
+iterator = iter(values)
+
+print(iterator is values)
+print(iter(iterator) is iterator)
+print(next(iterator))
+print(next(iterator))
+print(next(iterator))
+```
+
+После добавления четвертого вызова `next()` программа упадала с ошибкой `StopIteration`, так как элементы в итераторе закончились.
+
+Реализовали функцию `consume(iterable)` (не используя цикл `for`, преобразование `list(iterable)` и готовые функции накопления). 
+Завершение итерации обработали через `StopIteration`. Проверили функцию на списке, кортеже, строке, объекте `range` и на уже частично использованном итераторе:
+
+```
+def consume(iterable) -> list:
+    """Собирает элементы iterable, вручную используя iter() и next()."""
+    result = []
+    iterator = iter(iterable)
+
+    while True:
+        try:
+            item = next(iterator)
+            result.append(item)
+        except StopIteration:
+            break
+
+    return result
+
+if __name__ == "__main__":
+    print("--- Основной исполняемый блок ---")
+    values = [10, 20, 30]
+    iterator = iter(values)
+
+    print(iterator is values)
+    print(iter(iterator) is iterator)
+    print(next(iterator))
+    print(next(iterator))
+    print(next(iterator))
+    # print(next(iterator))
+
+    print("\n--- Проверка на разных итерируемых объектах --- ")
+    print("Список:", consume([1, 2, 3]))
+    print("Кортеж:", consume((4, 5, 6)))
+    print("Строка:", consume("abc"))
+    print("Range:", consume(range(4)))
+
+    # Частично использованный итератор:
+    part_iter = iter([10, 20, 30, 40])
+    next(part_iter)
+    print("Частичный итератор:", consume(part_iter))
+```
+
+
+Сравните повторный обход списка и повторный обход его итератора. Объясните, почему результаты отличаются.
+
+### Практическое расширение
+
+Не используя встроенные `enumerate()` и `zip()`, реализуйте их упрощенные аналоги:
+
+```python
+def my_enumerate(iterable, start=0):
+    ...
+
+
+def my_zip(first, second):
+    ...
+```
+
+Обе функции должны работать с любыми итерируемыми объектами, а не только со списками. `my_zip()` завершает работу по окончании самого короткого источника. Проверьте функции на списках, строках, генераторах и объектах `StepRange` из следующего задания.
+
+### Вопросы для анализа
+
+1. Что должен возвращать `iter()` для итерируемого объекта?
+2. Что должен делать `next()` после исчерпания данных?
+3. Почему итератор обычно возвращает себя при вызове `iter(iterator)`?
+
 ## Задание 2. Собственный итератор
 
 ## Задание 3. Генераторы и ленивый конвейер
