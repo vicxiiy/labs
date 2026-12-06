@@ -261,21 +261,22 @@ class StepRange:
         return StepRangeIterator(self.start, self.stop, self.step)
 ```
 
-Проверили пример
+Проверили пример,
 ```python
 numbers = StepRange(2, 11, 3)
 print(list(numbers))
 # [2, 5, 8]
 ```
-а также случаи 
+граничные случаи,
 ```python
 list(StepRange(0, 5, 1))
 list(StepRange(5, 0, -1))
 list(StepRange(0, 0, 1))
 list(StepRange(0, 5, -1))
 ```
+а также отклонение нулевого шага через `ValueError`. 
 
-Проверили отклонение нулевого шага через `ValueError`. Создали два итератора одного диапазона и вызывали next() поочередно.
+Создали два итератора одного диапазона и вызывали next() поочередно:
 
 ```python
 if __name__ == "__main__":
