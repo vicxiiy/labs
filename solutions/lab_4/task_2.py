@@ -39,7 +39,7 @@ class StepRange:
 
 
 if __name__ == "__main__":
-    # 1. Проверка базового примера из задания
+    # 1. Проверка примера 
     numbers = StepRange(2, 11, 3)
     print("StepRange(2, 11, 3):", list(numbers))
     print("Повторный обход:", list(numbers))
