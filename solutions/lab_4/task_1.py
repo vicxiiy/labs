@@ -1,3 +1,5 @@
+from task_2 import StepRange
+
 def consume(iterable) -> list:
     """Собирает элементы iterable, вручную используя iter() и next()."""
     result = []
@@ -84,4 +86,9 @@ if __name__ == "__main__":
     # 5. Проверка my_zip на строке и генераторе
     gen2 = (x * 10 for x in range(5))
     print("my_zip (строка + генератор):", consume(my_zip("abc", gen2)))
+
+    # 6. Проверка my_enumerate и my_zip на объектах StepRange
+    step_r = StepRange(10, 35, 10)
+    print("my_enumerate (StepRange):", consume(my_enumerate(step_r, start=1)))
+    print("my_zip (StepRange + список):", consume(my_zip(StepRange(1, 10, 2), ["a", "b", "c"])))
 
