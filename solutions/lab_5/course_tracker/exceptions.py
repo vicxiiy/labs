@@ -9,3 +9,6 @@ class NotFoundError(CourseError):
 
 class StorageError(CourseError):
     pass
+
+except CourseError as error:
+    print("Ошибка:", error)
