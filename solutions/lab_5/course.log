@@ -1,0 +1,14 @@
+2026-12-23 12:16:09,705 INFO Команда import students
+2026-12-23 12:16:09,706 INFO Команда lab add
+2026-12-23 12:16:09,707 INFO Команда import submissions
+2026-12-23 12:16:09,708 INFO Команда report student
+2026-12-23 12:16:09,708 INFO Команда report group
+2026-12-23 12:16:09,709 INFO Команда top 1
+2026-12-23 12:16:09,709 INFO Команда snapshot create
+2026-12-23 12:16:09,710 INFO Команда student deactivate
+2026-12-23 12:16:09,710 INFO Команда snapshot restore
+2026-12-23 12:16:09,711 INFO Команда memory profile
+2026-12-23 12:16:09,712 INFO Команда export json
+2026-12-23 12:16:09,717 INFO Команда export csv
+2026-12-23 12:16:09,721 INFO Команда save
+2026-12-23 12:16:09,725 INFO Команда exit
